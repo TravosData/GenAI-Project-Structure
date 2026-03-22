@@ -1,0 +1,42 @@
+# Security configuration -- OWASP LLM Top 10 aligned
+
+input_validation:
+  max_input_tokens: 4096
+  injection_detection: true
+  pii_scanning: true
+  allowed_languages: ["en"]           # restrict input language if needed
+
+output_validation:
+  toxicity_threshold: 0.1
+  hallucination_check: true
+  format_validation: true
+  max_output_tokens: 4096
+  sanitize_html: true                 # prevent XSS from LLM output
+
+tool_security:
+  global_kill_switch: false
+  require_allowlist: true             # only registered tools can execute
+  default_risk_tier: "medium"
+  max_calls_per_session: 50
+  critical_tools_require_approval: true
+
+rate_limiting:
+  requests_per_minute: 60
+  tokens_per_minute: 100000
+  max_concurrent_sessions: 100
+
+data_protection:
+  redact_pii_in_logs: true
+  redact_pii_in_traces: true
+  data_retention_days: 90
+  feedback_requires_consent: true
+
+supply_chain:
+  verify_model_checksums: false       # enable when loading local models
+  scan_dependencies: true
+  pin_provider_versions: true
+
+secrets:
+  rotation_reminder_days: 30
+  never_log_api_keys: true
+  use_vault: false                    # enable for production (HashiCorp Vault, AWS SM)

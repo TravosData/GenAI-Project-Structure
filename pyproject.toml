@@ -1,0 +1,84 @@
+[project]
+name = "genai-project"
+version = "0.1.0"
+description = "Production-ready Generative AI project template"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+dependencies = [
+    # LLM clients
+    "openai>=1.0",
+    "anthropic>=0.30",
+
+    # API framework
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "pydantic>=2.0",
+
+    # Configuration
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+
+    # Observability
+    "structlog>=24.0",
+]
+
+[project.optional-dependencies]
+rag = [
+    "chromadb>=0.5",
+    "sentence-transformers>=3.0",
+    "pypdf>=4.0",
+    "unstructured>=0.15",
+    "tiktoken>=0.7",
+]
+agents = [
+    "langchain-core>=0.3",
+]
+cache = [
+    "redis>=5.0",
+]
+eval = [
+    "deepeval>=1.0",
+    "promptfoo>=0.90",
+]
+fine-tuning = [
+    "peft>=0.12",
+    "trl>=0.10",
+    "datasets>=3.0",
+]
+observability = [
+    "opentelemetry-api>=1.25",
+    "opentelemetry-sdk>=1.25",
+    "langfuse>=2.0",
+]
+all = [
+    "genai-project[rag,agents,cache,eval,fine-tuning,observability]",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

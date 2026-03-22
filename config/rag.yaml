@@ -1,0 +1,47 @@
+# RAG pipeline configuration
+
+ingestion:
+  supported_formats:
+    - pdf
+    - txt
+    - md
+    - docx
+    - html
+    - csv
+  batch_size: 50
+  max_file_size_mb: 100
+
+chunking:
+  strategy: recursive  # options: fixed, recursive, semantic
+  chunk_size: 512
+  chunk_overlap: 50
+  separators:
+    - "\n\n"
+    - "\n"
+    - ". "
+    - " "
+
+embeddings:
+  provider: openai
+  model: text-embedding-3-small
+  dimensions: 1536
+  batch_size: 100
+
+vector_store:
+  provider: chroma  # options: chroma, pinecone, pgvector, qdrant
+  collection_name: default
+  distance_metric: cosine
+  chroma:
+    persist_directory: ./data/vector_db
+  # pinecone:
+  #   index_name: my-index
+  #   environment: us-east-1
+
+retriever:
+  strategy: hybrid  # options: semantic, keyword, hybrid
+  top_k: 5
+  score_threshold: 0.7
+  reranker:
+    enabled: true
+    model: cross-encoder/ms-marco-MiniLM-L-6-v2
+    top_n: 3

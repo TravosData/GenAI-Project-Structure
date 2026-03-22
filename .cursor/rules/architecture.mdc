@@ -1,0 +1,16 @@
+---
+description: Architecture layer rules for the GenAI template
+globs: "src/**/*.py"
+alwaysApply: true
+---
+
+# Architecture Rules
+
+12-layer architecture with strict downward-only dependencies:
+
+API (src/api/) -> Guardrails (src/guardrails/) -> Agents (src/agents/) -> Protocols (src/protocols/) -> Prompts (src/prompts/) -> Cache (src/cache/) -> RAG (src/rag/) -> Core (src/core/) -> Processing (src/processing/) -> Observability (src/observability/) -> Feedback (src/feedback/) -> Storage (src/storage/)
+
+- Never import a higher layer from a lower one
+- src/core/ must NOT import from src/api/, src/agents/, or src/guardrails/
+- Use dependency injection or events to communicate upward
+- All config in config/*.yaml -- never hardcode values in Python

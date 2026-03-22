@@ -1,0 +1,32 @@
+# Model routing and resilience configuration
+
+routing:
+  strategy: cost_aware  # options: round_robin, cost_aware, latency_aware, capability
+  rules:
+    - match: { max_tokens: 500, complexity: low }
+      route_to: fast
+    - match: { task: summarization }
+      route_to: balanced
+    - match: { task: reasoning, complexity: high }
+      route_to: powerful
+
+circuit_breaker:
+  failure_threshold: 5          # consecutive failures before opening
+  recovery_timeout_seconds: 60  # cooldown before half-open
+  half_open_max_requests: 3     # probe requests during half-open
+  monitored_errors:
+    - 429  # rate limited
+    - 500  # internal server error
+    - 502  # bad gateway
+    - 503  # service unavailable
+
+load_balancer:
+  strategy: weighted_round_robin
+  weights:
+    openai: 70
+    anthropic: 30
+
+rate_limiting:
+  requests_per_minute: 500
+  tokens_per_minute: 100000
+  burst_multiplier: 1.5

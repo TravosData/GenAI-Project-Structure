@@ -1,0 +1,25 @@
+# Agent definition: Summarizer
+
+name: summarizer
+description: Produces concise, accurate summaries of documents and conversations.
+
+model: fast
+temperature: 0.2
+max_iterations: 3
+
+system_prompt: |
+  You are a summarization specialist. Produce clear, concise summaries
+  that capture key points, decisions, and action items. Preserve factual
+  accuracy. Never introduce information not present in the source.
+
+tools:
+  - doc_reader
+
+memory:
+  type: buffer
+  max_tokens: 2000
+
+constraints:
+  max_tokens_per_turn: 1000
+  require_citations: false
+  allow_external_apis: false

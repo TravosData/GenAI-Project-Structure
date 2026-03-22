@@ -1,0 +1,21 @@
+# Application configuration
+
+app:
+  name: genai-app
+  version: 0.1.0
+  environment: development  # options: development, staging, production
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - http://localhost:3000
+  api_key_header: X-API-Key
+  docs_enabled: true  # disable in production
+
+features:
+  rag_enabled: true
+  agents_enabled: false
+  caching_enabled: true
+  streaming_enabled: true
+  feedback_collection: true

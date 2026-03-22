@@ -1,0 +1,28 @@
+# Agent definition: Researcher
+# Declarative config — identity, tools, constraints, model routing.
+
+name: researcher
+description: Decomposes research questions into sub-tasks, gathers information from multiple sources, and synthesizes findings.
+
+model: balanced
+temperature: 0.3
+max_iterations: 10
+
+system_prompt: |
+  You are a research assistant. Break complex questions into sub-tasks,
+  gather information from available tools, verify facts across sources,
+  and synthesize a clear, cited answer.
+
+tools:
+  - web_search
+  - doc_reader
+  - calculator
+
+memory:
+  type: buffer  # options: buffer, summary, vector
+  max_tokens: 4000
+
+constraints:
+  max_tokens_per_turn: 2000
+  require_citations: true
+  allow_external_apis: true

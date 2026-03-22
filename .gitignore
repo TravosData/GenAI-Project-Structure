@@ -1,0 +1,85 @@
+# Environment
+.env
+.env.local
+.env.*.local
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Data & Models
+data/raw/*
+data/processed/*
+data/vector_db/*
+!data/**/.gitkeep
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.gguf
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cursor (keep .cursor/rules/ for AI agent config, ignore the rest)
+.cursor/*
+!.cursor/rules/
+
+# Claude Code local settings (project settings.json is committed)
+.claude/settings.local.json
+
+# Aider local state
+.aider*
+!.aider.conf.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Fine-tuning
+fine_tuning/checkpoints/*
+!fine_tuning/checkpoints/.gitkeep
+
+# Docker
+.docker/
+
+# Terraform
+deploy/terraform/.terraform/
+deploy/terraform/*.tfstate
+deploy/terraform/*.tfstate.backup
+
+# Checkpoints (local snapshots, not version controlled)
+.checkpoints/*
+!.checkpoints/.gitkeep
+
+# Secrets
+*.pem
+*.key
+credentials.json

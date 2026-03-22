@@ -1,0 +1,16 @@
+---
+description: Python code conventions for the GenAI template
+globs: "**/*.py"
+alwaysApply: true
+---
+
+# Code Conventions
+
+- Python >= 3.10 with modern type hints: X | None (not Optional[X]), list[dict] (not List[Dict])
+- Async by default for I/O-bound operations (LLM calls, DB, network)
+- Docstrings on all modules, classes, and public methods
+- Abstract methods use ... (Ellipsis) as body; stub implementations use raise NotImplementedError
+- Dataclasses for API schemas (framework-agnostic, no Pydantic BaseModel)
+- Absolute imports within src: from src.core.base_llm import BaseLLM
+- Scripts outside src/ add project root to sys.path
+- No comments that merely narrate what code does

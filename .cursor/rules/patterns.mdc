@@ -1,0 +1,24 @@
+---
+description: Key implementation patterns for adding features
+globs: "src/**/*.py"
+alwaysApply: false
+---
+
+# Implementation Patterns
+
+## New LLM Provider
+1. Create src/core/<provider>_client.py implementing BaseLLM
+2. Register via register_provider() in src/core/model_factory.py
+3. Add config in config/models.yaml
+
+## New API Endpoint
+1. Add schema in src/api/schemas.py (use @dataclass)
+2. Add async handler in src/api/routes.py
+
+## New Agent Tool
+1. Implement in src/agents/tools/
+2. Register in src/guardrails/tool_validator.py
+3. Add to config/agents/<agent>.yaml
+
+## New Storage Backend
+1. Implement BaseStore in src/storage/adapters/

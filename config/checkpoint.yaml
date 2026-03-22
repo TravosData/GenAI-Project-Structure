@@ -1,0 +1,19 @@
+# Checkpoint configuration — local project snapshots (not tracked by git)
+
+# How often to create a full snapshot (vs incremental)
+# Every Nth checkpoint is a complete copy; others store only changed files
+full_snapshot_interval: 5
+
+# Maximum number of checkpoints to keep (oldest are auto-pruned)
+max_checkpoints: 50
+
+# Compress stored files to save disk space (slower create/restore)
+compression: false
+
+# Additional exclude patterns (beyond built-in defaults)
+# Built-in defaults already exclude: .git, .checkpoints, __pycache__,
+# .venv, venv, node_modules, dist, build, .env, IDE folders,
+# binary model files (.bin, .pt, .pth, .onnx, .safetensors, .gguf)
+exclude_patterns:
+  - ".git/"
+  - ".checkpoints/"

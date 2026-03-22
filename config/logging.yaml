@@ -1,0 +1,35 @@
+# Logging configuration
+
+version: 1
+
+level: INFO  # options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+format: json  # options: json, text
+
+handlers:
+  console:
+    enabled: true
+    level: INFO
+  file:
+    enabled: true
+    level: DEBUG
+    path: logs/app.log
+    max_size_mb: 50
+    backup_count: 5
+
+loggers:
+  src.core:
+    level: INFO
+  src.rag:
+    level: INFO
+  src.agents:
+    level: DEBUG
+  src.api:
+    level: INFO
+  src.observability:
+    level: WARNING
+
+sensitive_fields:
+  - api_key
+  - password
+  - token
+  - secret

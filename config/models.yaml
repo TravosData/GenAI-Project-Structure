@@ -1,0 +1,39 @@
+# Model provider configuration
+# Switch providers by changing the `default_provider` field — no code changes needed.
+
+default_provider: openai
+
+providers:
+  openai:
+    model: gpt-4o
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.7
+    max_tokens: 4096
+    timeout: 30
+    max_retries: 3
+
+  anthropic:
+    model: claude-sonnet-4-20250514
+    api_key_env: ANTHROPIC_API_KEY
+    temperature: 0.7
+    max_tokens: 4096
+    timeout: 30
+    max_retries: 3
+
+  local:
+    model: llama3
+    base_url: http://localhost:11434
+    temperature: 0.7
+    max_tokens: 4096
+    timeout: 60
+
+fallback_chain:
+  - openai
+  - anthropic
+  - local
+
+model_aliases:
+  fast: { provider: openai, model: gpt-4o-mini }
+  balanced: { provider: openai, model: gpt-4o }
+  powerful: { provider: anthropic, model: claude-sonnet-4-20250514 }
+  local: { provider: local, model: llama3 }

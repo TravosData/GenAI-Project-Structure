@@ -1,0 +1,24 @@
+# GenAI Project Template -- Windsurf AI Rules
+
+# Architecture: 12 layers with strict downward-only dependencies
+# API -> Guardrails -> Agents -> Protocols -> Prompts -> Cache -> RAG -> Core -> Processing -> Observability -> Feedback -> Storage
+# Never import a higher layer from a lower one.
+
+# Code style: Python >= 3.10
+# Modern type hints: X | None, list[dict]
+# Async by default for I/O operations
+# Docstrings on modules, classes, and public methods
+# Abstract methods use ... (Ellipsis); stubs use raise NotImplementedError
+# Dataclasses for schemas, not Pydantic BaseModel
+# Absolute imports: from src.core.base_llm import BaseLLM
+
+# Key patterns:
+# New LLM provider: subclass BaseLLM (src/core/base_llm.py), register in model_factory.py
+# New endpoint: add schema in src/api/schemas.py, handler in src/api/routes.py
+# New agent tool: implement in src/agents/tools/, register in src/guardrails/tool_validator.py
+# All config in config/*.yaml -- never hardcode model names, thresholds, or API keys
+
+# Commands: make test, make lint, make serve, make eval-gate, make checkpoint MSG="msg"
+# Do not modify: .gitkeep files, src/common/checkpoint_manager.py, .gitignore checkpoint entries
+
+# Documentation: docs/architecture.md, docs/api-reference.md, docs/onboarding.md

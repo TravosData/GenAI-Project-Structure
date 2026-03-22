@@ -1,0 +1,32 @@
+# Guardrails and safety configuration
+
+input:
+  max_length: 10000
+  prompt_injection_detection: true
+  blocked_patterns:
+    - "ignore previous instructions"
+    - "ignore all prior"
+  pii_detection:
+    enabled: true
+    action: redact  # options: block, redact, warn
+    types:
+      - email
+      - phone
+      - ssn
+      - credit_card
+
+output:
+  max_length: 8000
+  toxicity_filter:
+    enabled: true
+    threshold: 0.7
+  format_validation:
+    enabled: true
+    enforce_json_schema: false
+  hallucination_check:
+    enabled: false  # requires ground truth context
+
+content_policy:
+  blocked_topics: []
+  require_citations: false
+  allow_code_execution: false

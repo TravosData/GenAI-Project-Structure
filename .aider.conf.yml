@@ -1,0 +1,12 @@
+# Aider configuration for GenAI Project Template
+# See: https://aider.chat/docs/config/aider_conf.html
+
+read:
+  - CLAUDE.md
+  - docs/architecture.md
+  - docs/onboarding.md
+
+lint-cmd: make lint
+test-cmd: make test
+auto-lint: true
+auto-test: true

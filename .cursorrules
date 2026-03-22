@@ -1,0 +1,63 @@
+# GenAI Project Template -- Cursor AI Rules
+
+# Project context
+# This is a universal GenAI project template with 12-layer architecture.
+# Most files are stubs (raise NotImplementedError) for developers to implement.
+# All configuration lives in config/*.yaml -- never hardcode values in code.
+
+# Architecture rules
+# Layers depend downward only. Never import a higher layer from a lower one.
+# Layer order (top to bottom):
+#   API -> Guardrails -> Agents -> Protocols -> Prompts -> Cache
+#   -> RAG -> Core -> Processing -> Observability -> Feedback -> Storage
+
+# Code style
+# Python >= 3.10 with modern type hints (X | None, list[dict])
+# Async by default for I/O operations
+# Docstrings on all modules, classes, and public methods
+# Abstract methods use ... (Ellipsis), stubs use raise NotImplementedError
+# Dataclasses for schemas, not Pydantic BaseModel
+# Absolute imports: from src.core.base_llm import BaseLLM
+
+# Key patterns
+# New LLM provider: subclass BaseLLM (src/core/base_llm.py), register in model_factory.py
+# New endpoint: add schema in src/api/schemas.py, handler in src/api/routes.py
+# New agent tool: implement in src/agents/tools/, register in src/guardrails/tool_validator.py
+# New storage backend: implement BaseStore (src/storage/base_store.py) in src/storage/adapters/
+
+# Config files (config/)
+# models.yaml       -- LLM providers, parameters, fallback chain
+# rag.yaml           -- Chunking, embeddings, retrieval settings
+# cache.yaml         -- Cache tiers, TTL, similarity thresholds
+# routing.yaml       -- Routing strategy, circuit breaker
+# guardrails.yaml    -- Input/output validation rules
+# security.yaml      -- OWASP-aligned security policies
+# protocols.yaml     -- MCP and A2A configuration
+# checkpoint.yaml    -- Local snapshot settings
+# agents/*.yaml      -- Per-agent definitions
+
+# Testing
+# Unit tests: tests/unit/test_<module>.py
+# Use pytest with pytest-asyncio for async tests
+# Mock external APIs in unit tests
+# Run: make test (unit), make test-all (full coverage)
+
+# Commands
+# make install / make install-all -- install dependencies
+# make serve                      -- start API at localhost:8000
+# make test / make test-all       -- run tests
+# make lint / make format         -- code quality
+# make eval / make eval-gate      -- evaluation
+# make checkpoint MSG="msg"       -- create local snapshot
+# make checkpoint-rollback CP=ID  -- rollback to snapshot
+# make clean                      -- remove caches
+
+# Do not modify
+# .gitkeep files (preserve directory structure)
+# src/common/checkpoint_manager.py (complex snapshot/rollback logic)
+# .gitignore entries for .checkpoints/ and data/
+
+# Documentation
+# docs/architecture.md  -- 12-layer architecture, data flows, design decisions
+# docs/api-reference.md -- endpoint reference, schemas, curl examples
+# docs/onboarding.md    -- developer setup, workflow, first-task walkthrough
